@@ -1,0 +1,67 @@
+{# 
+  ticket_card.twig 
+  Example context variables (passed from PHP):
+  {
+    "id": 1,
+    "title": "Database connection issue",
+    "description": "Cannot connect to production DB",
+    "status": "open"
+  }
+#}
+
+<div class="py-3 gap-2 text-sm lg:text-md bg-white dark:bg-gray-800 rounded-lg border border-gray-200 hover:shadow-md transition-shadow duration-200">
+  <div class="flex flex-col gap-1 p-4">
+    <div class="flex justify-between items-center">
+      <h3 class="font-semibold text-gray-900 dark:text-white">{{ ticket.title }}</h3>
+
+      {# Status badge #}
+      {% set status = ticket.status|lower %}
+      {% set badgeColor = 
+        status == 'open' ? 'bg-green-500' :
+        (status == 'in_progress' or status == 'in progress' ? 'bg-yellow-500' :
+        (status == 'closed' ? 'bg-red-500' : 'bg-gray-500'))
+      %}
+      <span class="text-white text-xs px-3 py-1 rounded-full capitalize {{ badgeColor }}">
+        {{ ticket.status|replace({'_': ' '}) }}
+      </span>
+    </div>
+  </div>
+
+  <div class="px-4 pb-2 text-gray-700 dark:text-gray-300">
+    <p>{{ ticket.description is not empty ? ticket.description : 'No description provided.' }}</p>
+  </div>
+
+  <div class="flex justify-end gap-4 px-4 py-2 text-xl border-t border-gray-100 dark:border-gray-700">
+    {# Edit button #}
+    <button class="hover:text-blue-500 transition" onclick="handleEdit('{{ ticket.id }}')" title="Edit">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 012.828 2.828L11.828 15.828H9v-2.828z" />
+      </svg>
+    </button>
+
+    {# Delete button #}
+    <button class="hover:text-red-500 transition" onclick="handleDelete('{{ ticket.id }}')" title="Delete">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  function handleEdit(id) {
+    console.log("Edit ticket:", id);
+    // You can replace this with your actual edit form logic
+    alert("Edit ticket ID: " + id);
+  }
+
+  function handleDelete(id) {
+    console.log("Delete ticket:", id);
+    // Example: show confirmation
+    if (confirm("Are you sure you want to delete ticket " + id + "?")) {
+      alert("Ticket " + id + " deleted!");
+    }
+  }
+</script>

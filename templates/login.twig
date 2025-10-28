@@ -1,0 +1,176 @@
+{# templates/home.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block content %}
+<section class="w-[90%] mx-auto grid md:grid-cols-2 gap-8">
+  <!-- LEFT SECTION -->
+  <div class="bg-[#E3E8E7] flex justify-center items-center h-96">
+    <div class="text-center w-[75%] mx-auto">
+      <div class="flex items-center gap-4 justify-center mb-3">
+        <i class="bi bi-ticket-perforated text-xl"></i>
+        <h1 class="font-semibold text-lg">SupportFlow</h1>
+      </div>
+      <h2 class="font-bold text-3xl mb-2">Streamline Your Support with SupportFlow</h2>
+      <p class="text-gray-700">
+        Manage customer tickets effortlessly — so you can focus on what matters most: your customers.
+      </p>
+    </div>
+  </div>
+
+  <!-- RIGHT SECTION -->
+  <div class="w-[75%] mx-auto md:w-full flex justify-center items-center h-96">
+    <div class="w-fit md:w-full">
+      <!-- TABS -->
+      <div class="flex justify-center border-b border-gray-300 w-72 mx-auto mb-4">
+        <button id="tab-login" class="tab-btn active border-b-2 border-blue-600 px-4 py-2">Login</button>
+        <button id="tab-register" class="tab-btn px-4 py-2">Register</button>
+      </div>
+
+      <!-- ALERT BOX -->
+      <div id="alert" class="hidden text-white text-center p-2 mb-3 rounded-lg"></div>
+
+      <!-- LOGIN FORM -->
+      <div id="login-form" class="tab-content block">
+        <div class="text-center mb-4">
+          <h1 class="text-xl font-semibold">Welcome Back!</h1>
+          <p class="text-gray-500">Log in to continue.</p>
+        </div>
+        <form id="loginForm">
+          <div class="mb-2">
+            <label for="login-email" class="block mb-1 text-sm font-medium text-gray-900">Email</label>
+            <input type="email" id="login-email"
+                   class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2"
+                   placeholder="name@example.com" required>
+          </div>
+          <div class="mb-2">
+            <label for="login-password" class="block mb-1 text-sm font-medium text-gray-900">Password</label>
+            <input type="password" id="login-password"
+                   class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2"
+                   required minlength="6">
+          </div>
+          <button type="submit"
+                  class="cursor-pointer text-white bg-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm w-full px-5 py-2.5">
+            Login
+          </button>
+        </form>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="register-form" class="tab-content hidden">
+        <form id="registerForm">
+          <div class="mb-2">
+            <label for="reg-email" class="block mb-1 text-sm font-medium text-gray-900">Email</label>
+            <input type="email" id="reg-email"
+                   class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2"
+                   placeholder="name@example.com" required>
+          </div>
+          <div class="mb-2">
+            <label for="reg-password" class="block mb-1 text-sm font-medium text-gray-900">Password</label>
+            <input type="password" id="reg-password"
+                   class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2"
+                   required minlength="6">
+          </div>
+          <div class="mb-2">
+            <label for="reg-confirm" class="block mb-1 text-sm font-medium text-gray-900">Confirm Password</label>
+            <input type="password" id="reg-confirm"
+                   class="border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2"
+                   required>
+          </div>
+          <div class="flex items-start mb-2">
+            <input type="checkbox" id="terms" class="w-4 h-4 border border-gray-300 rounded-sm bg-gray-50 focus:ring-3 focus:ring-blue-300">
+            <label for="terms" class="ml-2 text-sm font-medium text-gray-900">
+              I agree with the <a href="#" class="text-blue-600 hover:underline">terms and conditions</a>
+            </label>
+          </div>
+          <button type="submit"
+                  class="text-white bg-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm w-full px-5 py-1.5">
+            Register new account
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPT -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const loginTab = document.getElementById('tab-login');
+    const registerTab = document.getElementById('tab-register');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const alertBox = document.getElementById('alert');
+
+    // --- SWITCH TABS ---
+    const switchTab = (activeTab) => {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active', 'border-b-2', 'border-blue-600'));
+      activeTab.classList.add('active', 'border-b-2', 'border-blue-600');
+      if (activeTab.id === 'tab-login') {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+      } else {
+        registerForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+      }
+      hideAlert();
+    };
+
+    loginTab.addEventListener('click', () => switchTab(loginTab));
+    registerTab.addEventListener('click', () => switchTab(registerTab));
+
+    // --- ALERT HANDLING ---
+    const showAlert = (message, type = 'success') => {
+      alertBox.textContent = message;
+      alertBox.classList.remove('hidden', 'bg-red-500', 'bg-green-500');
+      alertBox.classList.add(type === 'success' ? 'bg-green-500' : 'bg-red-500');
+      setTimeout(() => alertBox.classList.add('hidden'), 3000);
+    };
+    const hideAlert = () => alertBox.classList.add('hidden');
+
+    // --- REGISTER FUNCTIONALITY ---
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value.trim();
+      const confirm = document.getElementById('reg-confirm').value.trim();
+      const terms = document.getElementById('terms').checked;
+
+      if (!terms) return showAlert('Please accept the terms and conditions', 'error');
+      if (password !== confirm) return showAlert('Passwords do not match', 'error');
+
+      const existingUser = localStorage.getItem('user');
+      if (existingUser && JSON.parse(existingUser).email === email) {
+        return showAlert('Email already registered!', 'error');
+      }
+
+      localStorage.setItem('user', JSON.stringify({ email, password }));
+      showAlert('Account created successfully! You can now login.');
+      switchTab(loginTab);
+    });
+
+    // --- LOGIN FUNCTIONALITY ---
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+      const storedUser = localStorage.getItem('user');
+
+      if (!storedUser) return showAlert('No account found. Please register first.', 'error');
+
+      const user = JSON.parse(storedUser);
+      if (user.email === email && user.password === password) {
+        const token = btoa(`${email}:${Date.now()}`);
+        localStorage.setItem('authToken', token);
+        showAlert('Login successful!');
+        setTimeout(() => {
+          window.location.href = '/dashboard'; // redirect after login
+        }, 1000);
+      } else {
+        showAlert('Invalid email or password!', 'error');
+      }
+    });
+  });
+</script>
+{% endblock %}

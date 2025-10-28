@@ -1,0 +1,71 @@
+<div class="rounded-lg border border-gray-200 bg-white dark:bg-gray-800 p-6 shadow-sm">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-2">
+    <div>
+      <p class="text-lg font-semibold text-gray-900 dark:text-white">
+        Ticket Volume
+      </p>
+      <p class="text-sm text-gray-500">Last 7 days</p>
+    </div>
+
+    <div class="flex items-center text-green-500 font-medium text-sm">
+      +5%
+      <svg xmlns="http://www.w3.org/2000/svg" class="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="relative w-full h-48">
+    <canvas id="ticketVolumeChart"></canvas>
+  </div>
+</div>
+
+<!-- Chart.js Script -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('ticketVolumeChart').getContext('2d');
+
+  const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const data = [120, 60, 100, 80, 110, 40, 55];
+  const highlightDay = 'Wed';
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Tickets',
+        data: data,
+        backgroundColor: labels.map(day =>
+          day === highlightDay ? '#3b82f6' : '#bfdbfe' // blue highlight
+        ),
+        borderRadius: 6,
+        barThickness: 35,
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#fff',
+          titleColor: '#111',
+          bodyColor: '#333',
+          borderColor: '#e5e7eb',
+          borderWidth: 1,
+          padding: 10,
+          cornerRadius: 8,
+          displayColors: false,
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: '#6b7280', font: { size: 12 } }
+        },
+        y: { display: false },
+      }
+    }
+  });
+</script>

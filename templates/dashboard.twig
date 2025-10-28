@@ -1,0 +1,46 @@
+{# templates/dashboard.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Ticket Dashboard{% endblock %}
+
+{% block content %}
+<section>
+  <header class="mb-6 bg-gray-100 p-6 rounded-md">
+    <div class="w-[75%] mx-auto md:flex items-center justify-between">
+      <h1 class="text-2xl font-bold">Ticket Dashboard</h1>
+      <nav class="flex gap-5">
+        <a href="/ticketportal" class="bg-gray-700 text-white px-5 py-2 rounded-md">
+          Ticket Management Portal
+        </a>
+        <a href="/" class="bg-gray-700 text-white px-5 py-2 rounded-md">
+          Logout
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="grid md:grid-cols-3 w-[75%] mx-auto gap-6 mb-6">
+    <div class="bg-[#F5F5F5] px-3 py-5 rounded-md text-center md:text-left">
+      <h2 class="text-lg font-semibold">Total Tickets</h2>
+      <p class="font-black text-2xl">1,238</p>
+    </div>
+    <div class="bg-[#FEF6E9] px-3 py-5 rounded-md text-center md:text-left">
+      <h2 class="text-lg font-semibold">Open Tickets</h2>
+      <p class="font-black text-2xl">238</p>
+    </div>
+    <div class="bg-[#F2FBE8] px-3 py-5 rounded-md text-center md:text-left">
+      <h2 class="text-lg font-semibold">Resolved Tickets</h2>
+      <p class="font-black text-2xl">738</p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 md:w-[75%] mx-auto">
+    <div class="p-6">
+      {% include 'ticket_volume.twig' %}
+    </div>
+    <div class="p-6">
+      {% include 'tickets_by_status.twig' %}
+    </div>
+  </div>
+</section>
+{% endblock %}

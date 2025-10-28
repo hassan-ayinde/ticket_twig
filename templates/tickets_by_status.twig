@@ -1,0 +1,74 @@
+<div class="rounded-lg border border-gray-200 p-6 bg-white shadow-sm dark:bg-gray-800 relative">
+  <p class="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+    Tickets by Status
+  </p>
+
+  <div class="flex justify-center items-center relative h-42">
+    <canvas id="ticketsChart" width="200" height="180"></canvas>
+
+    {# Center Text #}
+    <div class="absolute flex flex-col items-center justify-center">
+      <p id="totalTickets" class="text-xl font-semibold text-gray-900 dark:text-white">0</p>
+      <p class="text-gray-500 text-sm">Total</p>
+    </div>
+  </div>
+
+  <div class="flex justify-center gap-4 mt-4 text-sm">
+    <div class="flex items-center gap-2">
+      <span class="w-3 h-3 rounded-full bg-[#4ade80]"></span>
+      <span class="text-gray-700 dark:text-gray-300">
+        Resolved <b id="resolvedCount"></b>
+      </span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="w-3 h-3 rounded-full bg-[#facc15]"></span>
+      <span class="text-gray-700 dark:text-gray-300">
+        Open <b id="openCount"></b>
+      </span>
+    </div>
+  </div>
+</div>
+
+{# Include Chart.js #}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const data = [
+      { name: "Resolved", value: 1000, color: "#4ade80" },
+      { name: "Open", value: 250, color: "#facc15" },
+    ];
+
+    const total = data.reduce((acc, cur) => acc + cur.value, 0);
+
+    document.getElementById("totalTickets").textContent =
+      total >= 1000 ? (total / 1000).toFixed(1) + "k" : total;
+
+    document.getElementById("resolvedCount").textContent = data[0].value;
+    document.getElementById("openCount").textContent = data[1].value;
+
+    const ctx = document.getElementById("ticketsChart").getContext("2d");
+    new Chart(ctx, {
+      type: "doughnut",
+      data: {
+        labels: data.map((d) => d.name),
+        datasets: [
+          {
+            data: data.map((d) => d.value),
+            backgroundColor: data.map((d) => d.color),
+            borderWidth: 0,
+            cutout: "70%",
+          },
+        ],
+      },
+      options: {
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: true },
+        },
+        rotation: -90,
+        circumference: 360,
+      },
+    });
+  });
+</script>

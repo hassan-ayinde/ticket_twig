@@ -1,0 +1,27 @@
+{# protected_route.twig #}
+
+{# 
+  This Twig block should wrap any page that requires authentication.
+  Example usage:
+  {% include 'protected_route.twig' %}
+#}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Retrieve auth token from localStorage
+    const token = localStorage.getItem("authToken");
+
+    // Check if token is valid
+    const isAuthenticated =
+      token && token !== "null" && token !== "undefined" && token.trim() !== "";
+
+    if (!isAuthenticated) {
+      // Optionally, preserve current page for redirect after login
+      const currentPath = window.location.pathname;
+      localStorage.setItem("redirectAfterLogin", currentPath);
+
+      // Redirect to login page
+      window.location.href = "/login";
+    }
+  });
+</script>
